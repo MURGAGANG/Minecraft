@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krypton Client</title><style>
+body { margin:0; font-family:'Segoe UI',sans-serif; background:linear-gradient(180deg,#050b12,#02060a); color:#e6fbff; }
+.container{ max-width:1000px; margin:auto; padding:20px; }
+.hero{ text-align:center; padding:60px 20px; }
+.hero h1{ font-size:48px; color:#00eaff; text-shadow:0 0 25px #00eaff; }
+.hero p{ opacity:.8; margin-top:10px; }
+.btn{ display:inline-block; margin-top:20px; padding:14px 30px; border-radius:12px; border:2px solid #00eaff; color:#00eaff; text-decoration:none; box-shadow:0 0 15px #00eaff55; }
+.section-title{ text-align:center; font-size:32px; margin:50px 0 20px; color:#00eaff; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.card{ background:rgba(0,20,30,.7); padding:20px; border-radius:14px; border:1px solid #00eaff33; transition:.3s; }
+.card:hover{ transform:translateY(-5px); box-shadow:0 0 20px #00eaff33; }
+.card h3{ margin-bottom:10px; color:#00eaff; }
+.download-box{ text-align:center; margin-top:30px; }
+.footer{ text-align:center; margin-top:50px; opacity:.5; font-size:12px; }
+.review{ background:rgba(0,20,30,.7); border:1px solid #00eaff33; padding:15px; border-radius:10px; margin-bottom:10px; }
+.review small{ opacity:.6; }
+</style></head><body>
+<div class="container"><div class="hero">
+  <h1>KRYPTON CLIENT</h1>
+  <p>Powerful Minecraft PvP client with advanced features & smooth performance.</p>
+  <a class="btn" href="https://drive.google.com/uc?export=download&id=1G8KvIjma83PJVpVBfyX6xDhcxKK19WD4">DOWNLOAD CLIENT</a>
+</div><div class="section-title">FEATURES</div>
+<div class="grid">
+  <div class="card"><h3>Auto Crystal</h3><p>Fast crystal placement and breaking.</p></div>
+  <div class="card"><h3>Kill Aura</h3><p>Auto attack nearby enemies.</p></div>
+  <div class="card"><h3>Auto Totem</h3><p>Instant life-saving swap.</p></div>
+  <div class="card"><h3>ESP Vision</h3><p>See players through walls.</p></div>
+  <div class="card"><h3>Speed Boost</h3><p>Move faster.</p></div>
+  <div class="card"><h3>Flight Mode</h3><p>Fly mode enabled.</p></div>
+  <div class="card"><h3>Auto Build</h3><p>Auto place blocks.</p></div>
+  <div class="card"><h3>Anti Knockback</h3><p>Reduce knockback.</p></div>
+</div><div class="section-title">DOWNLOAD</div>
+<div class="download-box">
+  <a class="btn" href="https://drive.google.com/uc?export=download&id=1G8KvIjma83PJVpVBfyX6xDhcxKK19WD4">DOWNLOAD LATEST VERSION</a>
+</div><div class="section-title">LIVE STATS</div>
+<div class="grid">
+  <div class="card"><h3 id="downloads">0</h3><p>Downloads</p></div>
+  <div class="card"><h3 id="users">0</h3><p>Active Users</p></div>
+  <div class="card"><h3 id="rating">0</h3><p>Rating %</p></div>
+</div><div class="section-title">REVIEWS</div>
+<div id="reviews"></div><div class="footer">© 2026 Krypton Client</div>
+</div><script>
+// LOAD OR SET INITIAL VALUES (persist after refresh)
+let downloads = localStorage.getItem("downloads") ? parseInt(localStorage.getItem("downloads")) : 5000;
+let users = localStorage.getItem("users") ? parseInt(localStorage.getItem("users")) : 120;
+let rating = 3271;
+
+document.getElementById("downloads").textContent = downloads.toLocaleString();
+document.getElementById("users").textContent = users.toLocaleString();
+document.getElementById("rating").textContent = rating.toLocaleString();
+
+// DOWNLOADS: +1 every minute (saved)
+setInterval(()=>{
+  downloads += 1;
+  localStorage.setItem("downloads", downloads);
+  document.getElementById("downloads").textContent = downloads.toLocaleString();
+},60000);
+setInterval(()=>{
+  let el = document.getElementById("downloads");
+  let val = parseInt(el.textContent.replace(/,/g,''));
+  val += 1;
+  el.textContent = val.toLocaleString();
+},60000);
+
+// ACTIVE USERS: increase every 4 minutes (saved)
+setInterval(()=>{
+  users += Math.floor(Math.random()*5)+1;
+  localStorage.setItem("users", users);
+  document.getElementById("users").textContent = users.toLocaleString();
+},240000);
+
+// fake reviews
+const names=["Alex","Rohan","Sam","Dev","Aman","Riya","Kunal","Arjun"];
+const texts=["Best client ever 🔥","Super smooth PvP","Love this mod","Very powerful","Feels premium","Insane features","Highly recommend","Works perfectly"];
+
+function addReview(){let box=document.getElementById("reviews");let name=names[Math.floor(Math.random()*names.length)];let text=texts[Math.floor(Math.random()*texts.length)];let div=document.createElement("div");div.className="review";div.innerHTML=`<b>${name}</b><br>${text}<br><small>Just now</small>`;
+box.prepend(div);
+
+// limit max reviews
+if(box.children.length>8){box.removeChild(box.lastChild)}
+
+// next review 1–2 min
+let next=(Math.floor(Math.random()*2)+1)*60000;
+setTimeout(addReview,next);
+}
+
+// start reviews
+setTimeout(addReview,60000);
+</script></body>
+</html>
